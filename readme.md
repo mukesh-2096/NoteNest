@@ -2,7 +2,6 @@
 
 A modern, full-stack note-taking application built with React, Node.js, Express, and MongoDB. NoteNest helps you organize your thoughts with an intuitive interface, pin important notes, and collaborate with others.
 
-![NoteNest](https://note-nest-sandy.vercel.app/Notenest-logo.png)
 
 ## 🌟 Features
 
@@ -78,13 +77,15 @@ npm install
 FRONTEND_URL=http://localhost:5173
 BACKEND_URL=http://localhost:5000
 
-MONGO_URL=your_mongodb_connection_string
+MONGO_URL=your_mongodb_connection_string_here
 
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
+GOOGLE_CLIENT_ID=your_google_client_id_here
+GOOGLE_CLIENT_SECRET=your_google_client_secret_here
+
 GOOGLE_REDIRECT_URI=http://localhost:5000/api/auth/google/callback
 
-JWT_SECRET=your_jwt_secret_key
+JWT_SECRET=your_jwt_secret_here
+
 ```
 
 4. Start the backend server:
