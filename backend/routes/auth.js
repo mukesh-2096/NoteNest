@@ -126,6 +126,10 @@ router.delete('/me', auth, async (req, res) => {
 router.get('/google', (req, res) => {
   if (!GOOGLE_CLIENT_ID) return res.status(500).send('Google OAuth not configured');
 
+  // Get mode from query parameter (login or signup)
+  // Default to 'login' for security - prevents automatic account creation
+  const mode = req.query.mode || 'login';
+
   const params = new URLSearchParams({
     client_id: GOOGLE_CLIENT_ID,
     redirect_uri: GOOGLE_REDIRECT_URI,
@@ -133,16 +137,17 @@ router.get('/google', (req, res) => {
     scope: 'openid email profile',
     access_type: 'offline',
     prompt: 'consent',
+    state: mode, // Pass mode as state parameter
   });
 
   const authUrl = `https://accounts.google.com/o/oauth2/v2/auth?${params.toString()}`;
-res.redirect(authUrl);
-
+  res.redirect(authUrl);
 });
 
 // Step 2: Callback from Google
 router.get('/google/callback', async (req, res) => {
   const code = req.query.code;
+  const mode = req.query.state || 'login'; // Get mode from state parameter (default to login for security)
   if (!code) return res.redirect(`${FRONTEND_URL}/login?error=missing_code`);
 
   try {
@@ -169,9 +174,17 @@ router.get('/google/callback', async (req, res) => {
     const { email, name, picture } = userResponse.data;
     if (!email) throw new Error('Email not found from Google');
 
-    // Find or create user
+    // Find user
     let user = await User.findOne({ email });
+    
     if (!user) {
+      // User doesn't exist
+      if (mode === 'login') {
+        // Don't create account during login - reject the attempt
+        return res.redirect(`${FRONTEND_URL}/login?error=not_registered`);
+      }
+      
+      // Create new account only during signup
       const randomPassword = Math.random().toString(36).slice(-12) + 'A';
       const salt = await bcrypt.genSalt(10);
       const hashed = await bcrypt.hash(randomPassword, salt);
@@ -186,6 +199,7 @@ router.get('/google/callback', async (req, res) => {
 
       await user.save();
     } else {
+      // User exists
       // If a local user already exists (manual signup) and doesn't have google provider,
       // do not auto-link — instead inform the user to login with their existing method.
       if (user.authProviders && user.authProviders.includes('local') && !user.authProviders.includes('google')) {
