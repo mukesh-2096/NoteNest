@@ -32,19 +32,6 @@ export default function Hero() {
             className="inline-flex items-center gap-3 px-6 py-3 bg-blue-600 hover:bg-blue-700 transition rounded-lg shadow-lg text-white font-medium"
           >
             Get Started
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
           </Link>
         </motion.div>
 

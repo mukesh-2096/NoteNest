@@ -108,21 +108,6 @@ export default function Sidebar() {
               </>
             )}
           </Link>
-          <Link 
-            to="/shared" 
-            className={`flex items-center ${isCollapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2'} rounded-lg transition-all duration-200 ${location.pathname === '/shared' ? 'bg-blue-600/20 text-blue-400 font-medium shadow-lg shadow-blue-500/20' : 'hover:bg-white/10 text-white hover:scale-105'}`}
-            title={isCollapsed ? "Collabed Notes" : ""}
-          >
-            {isCollapsed ? (
-              <svg className="w-9 h-9" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
-              </svg>
-            ) : (
-              <>
-                <i className="ri-share-line text-lg"></i> Collabed Notes
-              </>
-            )}
-          </Link>
         </nav>
       </div>
 

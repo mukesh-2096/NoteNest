@@ -59,7 +59,8 @@ export default function Signup() {
   };
 
   const handleGoogleSignIn = () => {
-    window.location.href = `${BACKEND}/api/auth/google`;
+    // redirect to backend OAuth starter endpoint with signup mode
+    window.location.href = `${BACKEND}/api/auth/google?mode=signup`;
   };
 
   return (

@@ -35,8 +35,8 @@ export default function Login() {
 
   const navigate = useNavigate();
   const handleGoogleSignIn = () => {
-    // redirect to backend OAuth starter endpoint
-    window.location.href = `${BACKEND}/api/auth/google`;
+    // redirect to backend OAuth starter endpoint with login mode
+    window.location.href = `${BACKEND}/api/auth/google?mode=login`;
   };
 
   // If Google redirected back with token in query, save and redirect to home
@@ -73,11 +73,15 @@ export default function Login() {
     const params = new URLSearchParams(location.search);
     const msg = params.get('error');
     if (msg) {
-      try {
-        setError(decodeURIComponent(msg));
-      } catch {
-        setError(msg);
-      }
+      // Map error codes to user-friendly messages
+      const errorMessages = {
+        'not_registered': 'No account found with this email. Please sign up first.',
+        'missing_code': 'Authentication failed. Please try again.',
+        'oauth_error': 'Google authentication failed. Please try again.',
+      };
+      
+      const errorText = errorMessages[msg] || decodeURIComponent(msg);
+      setError(errorText);
     }
   }, [location.search]);
 
